@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Hệ thống khảo sát tâm lí học sinh</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f7f8fc;
+            color: #333;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .icon-circle {
+            width: 90px;
+            height: 90px;
+            background: #ffe6ea;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            margin: auto;
+        }
+
+        .header h1 {
+            margin: 15px 0 8px;
+            font-size: 22px;
+        }
+
+        .slogan {
+            font-size: 14px;
+            color: #666;
+        }
+
+
+        .station {
+            padding: 20px;
+            border-radius: 18px;
+            margin-bottom: 20px;
+        }
+
+        .s1 {
+            background: #fff0f5;
+        }
+
+        .s2 {
+            background: #f0f7ff;
+        }
+
+        .s3 {
+            background: #f1fff6;
+        }
+
+        .s4 {
+            background: #fffbea;
+        }
+
+        .station h3 {
+            text-align: left;
+            margin-top: 0;
+            font-size: 18px;
+        }
+
+        .option {
+            display: block;
+            margin: 10px 0;
+            padding: 12px 14px;
+            background: #ffffff;
+            border-radius: 14px;
+            cursor: pointer;
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease,
+                background 0.25s ease;
+        }
+
+
+        .option:hover {
+            transform: translateX(6px);
+            background: #f9f9f9;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+        }
+
+
+        .option input {
+            margin-right: 8px;
+        }
+
+
+        .analyze-btn {
+            display: block;
+            width: 100%;
+            max-width: 360px;
+            margin: 24px auto;
+
+            padding: 15px 20px;
+            border: none;
+            border-radius: 28px;
+            font-size: 16px;
+            color: #fff;
+            cursor: pointer;
+
+            position: relative;
+            overflow: hidden;
+
+            background: linear-gradient(135deg, #ffb6c1, #ffc3a0);
+
+            animation: softPulse 3.5s ease-in-out infinite;
+
+            transition:
+                background 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.3s ease,
+                filter 0.2s ease,
+                transform 0.15s ease;
+        }
+
+
+        .analyze-btn:hover {
+            background: linear-gradient(135deg, #ff9fb2, #ffab80);
+            box-shadow: 0 14px 34px rgba(255, 160, 180, 0.55);
+        }
+
+        .analyze-btn:active {
+            box-shadow: 0 5px 12px rgba(255, 160, 180, 0.45);
+            filter: brightness(0.95);
+            transform: translateY(1px);
+
+        }
+
+
+
+
+
+        .analyze-btn::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center,
+                    rgba(255, 255, 255, 0.35),
+                    transparent 70%);
+            opacity: 0;
+            transition: opacity 0.45s ease;
+        }
+
+        .analyze-btn:hover::after {
+            opacity: 1;
+        }
+
+
+
+
+
+        /* @keyframes breathe {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.03);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        } */
+
+        @keyframes breathe {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(0.97);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes softPulse {
+            0% {
+                box-shadow: 0 0 0 rgba(255, 182, 193, 0.15);
+            }
+
+            50% {
+                box-shadow: 0 10px 28px rgba(255, 182, 193, 0.35);
+            }
+
+            100% {
+                box-shadow: 0 0 0 rgba(255, 182, 193, 0.15);
+            }
+        }
+
+
+        .analyze-btn {
+            animation: breathe 3.5s ease-in-out infinite;
+        }
+
+
+        .analyze-btn:hover {
+            animation: none;
+        }
+
+
+
+        .result {
+            display: none;
+            padding: 22px;
+            border-radius: 22px;
+            margin-top: 24px;
+            transition: background-color 0.4s ease;
+        }
+
+
+        .result.ok {
+            background-color: #83ffb7;
+
+        }
+
+
+        .result.warn {
+            background-color: #f8ff92;
+
+        }
+
+
+        .result.danger {
+            background-color: #ff7e8f;
+
+        }
+
+
+        .result.ok .recommend {
+            background-color: #e2f9ee;
+        }
+
+        .result.warn .recommend {
+            background-color: #ffeede;
+        }
+
+        .result.danger .recommend {
+            background-color: #ffe3e8;
+        }
+
+        /* .result {
+            display: none;
+            padding: 22px;
+            border-radius: 20px;
+            background: #ffffff;
+            margin-top: 20px;
+        } */
+
+        .result h2 {
+            text-align: center;
+            margin-top: 5px;
+        }
+
+        .status-icon {
+            text-align: center;
+            font-size: 40px;
+        }
+
+        .note {
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .recommend {
+            background: #f5f7ff;
+            border-radius: 16px;
+            padding: 15px;
+        }
+
+        .recommend h4 {
+            margin-top: 0;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 13px;
+            color: #777;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 18px;
+            }
+        }
+
+        .station {
+            position: relative;
+            overflow: hidden;
+        }
+
+
+        .station::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 8px;
+            height: 100%;
+            border-radius: 18px 0 0 18px;
+        }
+
+
+        .s1::before {
+            background: #f3a6c8;
+        }
+
+        .s2::before {
+            background: #9dbcf9;
+        }
+
+        .s3::before {
+            background: #7edfb2;
+        }
+
+        .s4::before {
+            background: #ffd27a;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <div class="icon-circle">💓</div>
+            <h1>HỆ THỐNG KHẢO SÁT TÂM LÍ HỌC SINH</h1>
+            <div class="slogan">
+                Đừng giấu trong lòng, hãy nói ra để được hỗ trợ và an ủi sớm nhất nhé❤️
+            </div>
+        </div>
+
+
+        <div class="station s1">
+            <h3>💖 Trạm 1: Cảm xúc</h3>
+            <label class="option"><input type="radio" name="s1" value="0">Em cảm thấy hạnh phúc, mọi thứ ổn
+                định🥰</label>
+            <label class="option"><input type="radio" name="s1" value="1">Một vài chuyện làm em không vui, lo lắng đôi
+                chút🙁</label>
+            <label class="option"><input type="radio" name="s1" value="2">Em đang phải đối mặt với nhiều chuyện, áp lực
+                và căng thẳng💔</label>
+        </div>
+
+
+        <div class="station s2">
+            <h3>📚 Trạm 2: Học tập</h3>
+            <label class="option"><input type="radio" name="s2" value="0">Em học tập rất tốt, theo kịp và không căng
+                thẳng🤓</label>
+            <label class="option"><input type="radio" name="s2" value="1">Em bị chậm hơn một chút và có một vài áp lực
+                nhỏ😟</label>
+            <label class="option"><input type="radio" name="s2" value="2">Em bị mất gốc, rất áp lực, căng thẳng và dần
+                cảm thấy chán học😭</label>
+        </div>
+
+
+        <div class="station s3">
+            <h3>🤝 Trạm 3: Các mối quan hệ</h3>
+            <label class="option"><input type="radio" name="s3" value="0">Hoà đồng vui vẻ, có nhiều bạn bè🥰</label>
+            <label class="option"><input type="radio" name="s3" value="1">Ít giao tiếp với mọi người, thích ở một
+                mình🙂</label>
+            <label class="option"><input type="radio" name="s3" value="2">Bị cô lập hoặc có mâu thuẫn với bạn
+                bè😨</label>
+        </div>
+
+
+        <div class="station s4">
+            <h3>📌 Trạm 4: Hành vi - Sinh hoạt</h3>
+            <label class="option"><input type="radio" name="s4" value="0">Sinh hoạt ổn định, ngủ đủ giấc😴</label>
+            <label class="option"><input type="radio" name="s4" value="1">Có một chút thay đổi, không thoải
+                mái😟</label>
+            <label class="option"><input type="radio" name="s4" value="2">Rối loạn giấc ngủ, stress, mệt mỏi và hay cáu
+                gắt😭</label>
+        </div>
+
+        <button class="analyze-btn" onclick="analyze()">✨Bắt đầu phân tích✨</button>
+
+
+        <div class="result" id="result">
+            <div class="status-icon" id="icon"></div>
+            <h2 id="title"></h2>
+            <div class="note" id="desc"></div>
+
+            <div class="recommend">
+                <h4 id="rec-title">💡Khuyến nghị:</h4>
+                <div id="rec-content"></div>
+            </div>
+        </div>
+
+        <footer>
+            ❤️ Mọi thông tin đều được bảo mật ❤️
+        </footer>
+
+    </div>
+
+    <script>
+        function getValue(name) {
+            const el = document.querySelector(`input[name="${name}"]:checked`);
+            return el ? parseInt(el.value) : null;
+        }
+
+        function analyze() {
+
+            const s1 = getValue("s1");
+            const s2 = getValue("s2");
+            const s3 = getValue("s3");
+            const s4 = getValue("s4");
+
+            if ([s1, s2, s3, s4].includes(null)) {
+                alert("Vui lòng hoàn thành tất cả các trạm nhé!");
+                return;
+            }
+
+            const total = s1 + s2 + s3 + s4;
+
+            const result = document.getElementById("result");
+            const icon = document.getElementById("icon");
+            const title = document.getElementById("title");
+            const desc = document.getElementById("desc");
+            const rec = document.getElementById("rec-content");
+
+            result.style.display = "block";
+
+            rec.innerHTML = "";
+            result.className = "result";
+            if (total === 0) {
+                result.classList.add("ok");
+
+                icon.textContent = "✨";
+                title.textContent = "Tình trạng ổn định";
+                desc.textContent = "Tuyệt vời! Học sinh có tâm lí tốt, ít dấu hiệu bất thường.";
+                rec.innerHTML = `
+                🌱 Duy trì thói quen sinh hoạt lành mạnh<br>
+                📖 Tiếp tục phát huy tinh thần học tập tích cực<br>
+                🤝 Giữ kết nối tốt với bạn bè, thầy cô<br>
+                😊 Lắng nghe cảm xúc bản thân mỗi ngày
+            `;
+            } else if (s1 === 2 && s2 === 2 && s3 === 2 && s4 === 2) {
+                result.classList.add("danger");
+
+                icon.textContent = "🆘";
+                title.textContent = "Cần hỗ trợ ngay";
+                desc.textContent = "Học sinh có dấu hiệu tâm lí rất tiêu cực, cần được đặc biệt quan tâm và hỗ trợ.";
+                rec.innerHTML = `
+                👨‍⚕️ Gặp chuyên gia tư vấn tâm lí ngay<br>
+                🏫 Phối hợp chặt chẽ gia đình – nhà trường<br>
+                👀 Theo dõi sát sao tình trạng học sinh<br>
+                ❤️ Dành nhiều thời gian lắng nghe và đồng hành<br><br>
+                📱 <b>Đường dây hỗ trợ tâm lí:</b> 0000-000-000 (miễn phí)
+            `;
+            } else {
+                result.classList.add("warn");
+
+                icon.textContent = "⚠️";
+                title.textContent = "Cảnh báo tâm lí";
+                desc.textContent = "Có một số dấu hiệu căng thẳng, cần được quan tâm thêm.";
+
+                if (s1 > 0) rec.innerHTML += "💖 Quan tâm nhiều hơn đến cảm xúc, khuyến khích chia sẻ.<br>";
+                if (s2 > 0) rec.innerHTML += "📚 Hỗ trợ học tập, giảm áp lực và chia nhỏ mục tiêu.<br>";
+                if (s3 > 0) rec.innerHTML += "🤝 Tạo môi trường an toàn để kết nối bạn bè.<br>";
+                if (s4 > 0) rec.innerHTML += "😴 Điều chỉnh sinh hoạt, ưu tiên nghỉ ngơi và thư giãn.<br>";
+            }
+
+            result.scrollIntoView({ behavior: "smooth" });
+        }
+    </script>
+
+</body>
+
+</html>
